@@ -1,7 +1,8 @@
 def middle_pyramids(n):
     for i in range(n):
-        spaces = n*i-2
-        for j in range(spaces):
+        for j in range(n-i):
+            print(" ",end = "")
+        for m in range(i):
             print("*",end = "")
         print()
     
