@@ -5,7 +5,6 @@ def middle_pyramids(n):
 
         for k in range(2*i+1):
             print("*", end="")
-
         print()
 
 print(middle_pyramids(5))

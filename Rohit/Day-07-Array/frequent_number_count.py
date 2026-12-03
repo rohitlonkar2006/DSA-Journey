@@ -7,10 +7,9 @@ def frequent_number(marks):
     
     best_mark = 0
     for mark in range(101):
-        if count[mark] > count[best_mark]:
+        if count[mark] >= count[best_mark]:
             best_mark = mark
-    
     
     return best_mark
 
-print(frequent_number([70,85,70,90,70,85]))
+print(frequent_number([50,60,60,50]))
