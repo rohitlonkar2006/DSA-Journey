@@ -90,7 +90,16 @@ DSA-Journey/
 | `Day-04` | Problem-solving practice |
 | `Day-05` | Digit, search, and recursion exercises |
 | `Day-06-Recursion` | Arrays, lists, flattening, subsets, and Tower of Hanoi |
-| `Day-07-Array` | Array manipulation |
+| `Day-07-Array` | Array reversal and frequency counting |
+
+### Day 7 Array Exercises
+
+| Exercise | File | Concepts |
+|:--|:--|:--|
+| Reverse an array | [`reverse-array.py`](./Day-07-Array/reverse-array.py) | Slicing, list indexing |
+| Find the most frequent number | [`frequent_number_count.py`](./Day-07-Array/frequent_number_count.py) | Frequency counting, array traversal |
+
+The frequent-number exercise uses a fixed-size count array to track how many times each mark appears. A mark in the range `0-100` can be used as an index, and the highest index among equal maximum counts is returned.
 
 ## Getting Started
 
@@ -137,6 +146,7 @@ Run an exercise by providing its relative path:
 
 ```bash
 python Day-07-Array/reverse-array.py
+python Day-07-Array/frequent_number_count.py
 ```
 
 > On macOS or Linux, activate the environment with `source .venv/bin/activate`.
