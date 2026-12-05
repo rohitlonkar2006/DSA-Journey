@@ -12,4 +12,4 @@ def frequent_number(marks):
     
     return best_mark
 
-print(frequent_number([50,60,60,50]))
+print(frequent_number([50,60,60,50,20]))
