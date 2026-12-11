@@ -4,6 +4,6 @@ def hallow_traingle(n):
             print(" ", end = "")
         for i in range(n*i-1):
             print("*",end="")
-        print()
+        print( )
 
 print(hallow_traingle(5))
