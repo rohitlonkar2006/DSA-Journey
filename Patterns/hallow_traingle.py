@@ -1,9 +1,13 @@
 def hallow_traingle(n):
     for i in range(n):
-        for i in range(2*n-i):
+        for j in range(2*n-i):
             print(" ", end = "")
-        for i in range(n*i-1):
+        for k in range(2*i+1):
             print("*",end="")
         print()
+    #Inverted
+    for m in range(n):
+        for j in range():
+        print()
 
-print(hallow_traingle(5))
+print(hallow_traingle(4))
