@@ -6,8 +6,9 @@
 # name = "asdfgh"
 # name = name[0:4]
 # print(name)
-new = []
-string = "interview"
-for i in string:
-    new = new + i.split()
-print(new)
+
+# new = []
+# string = "interview"
+# for i in string:
+#     new = new + i.split()
+# print(new)
