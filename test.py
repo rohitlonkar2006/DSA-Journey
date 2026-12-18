@@ -12,3 +12,5 @@
 # for i in string:
 #     new = new + i.split()
 # print(new)
+
+# print("rohit Is good Boy".split())
