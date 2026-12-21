@@ -14,3 +14,7 @@
 # print(new)
 
 # print("rohit Is good Boy".split())
+
+# words = ['is1','a2']
+# for i in words[0]:
+#     print(i)
