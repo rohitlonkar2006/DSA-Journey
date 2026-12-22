@@ -23,8 +23,32 @@ head = a
 
 # print(head.value,head.next.value,head.next.next.value)
 
-current = head
-while current is not None:
-    print(current.value)
-    current = current.next
+# current = head
+# while current is not None:
+#     print(current.value)
+#     current = current.next
 
+def print_list(head):
+    current = head
+    parts = []
+    while current is not None:
+        parts.append(str(current.value))
+        current = current.next
+    parts.append("None")
+    return "--->".join(parts)
+
+# print(print_list(head))
+
+
+def find_list(head, item):
+    current = head
+    idx = 0
+    while current is not None:
+        if str(current.value) == str(item):
+            return f"Found at index {idx}"
+        current = current.next
+        idx += 1
+
+    return "Not Exists"
+
+print(find_list(head, '90'))
