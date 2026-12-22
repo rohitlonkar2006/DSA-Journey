@@ -9,16 +9,20 @@
 # print(head[0])
 
 class Node():
-    def __init__(self,value):
+    def __init__(self,value,name):
         self.value = value
+        self.name = name
         self.next = None
 
-a = Node(10)
-b = Node(20)
-c = Node(30)
+a = Node(10,'a')
+b = Node(20,'b')
+c = Node(30,'c')
+d = Node(40,'d')
 
 a.next = b
 b.next = c
+c.next = d
+d.next = None
 head = a
 
 # print(head.value,head.next.value,head.next.next.value)
@@ -51,4 +55,30 @@ def find_list(head, item):
 
     return "Not Exists"
 
-print(find_list(head, '90'))
+# print(find_list(head, '90'))
+
+def list_len(head):
+    current = head
+    parts = []
+    length = 0
+    while current is not None:
+        # parts.append(str(current.value))
+        current = current.next
+        length += 1
+
+    # parts.append("None")
+    return length
+
+# print(list_len(head))
+
+
+def get_value(head, node):
+    current = head
+    while current is not None:
+        if str(current.name) == node:
+            return f"The Value At Node:{node} Is:{current.value}"
+        current = current.next
+
+    return "Node Not Exists"
+
+print(get_value(head,'b'))
