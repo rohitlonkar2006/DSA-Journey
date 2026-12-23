@@ -1,39 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" role="img" aria-labelledby="title desc">
-  <title id="title">Recommended practice workflow</title>
-  <desc id="desc">Understand, solve, analyze, and review</desc>
-  <rect width="1000" height="300" rx="20" fill="#0F172A"/>
-  <text x="50" y="52" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">A Better Practice Workflow</text>
-  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
-    <g>
-      <rect x="55" y="95" width="180" height="130" rx="16" fill="#1E293B" stroke="#334155"/>
-      <circle cx="145" cy="130" r="24" fill="#2563EB"/>
-      <text x="145" y="138" fill="#FFFFFF" font-size="20" font-weight="700">1</text>
-      <text x="145" y="180" fill="#FFFFFF" font-size="18" font-weight="700">Understand</text>
-      <text x="145" y="205" fill="#94A3B8" font-size="14">Read and clarify</text>
-    </g>
-    <path d="M235 160h80" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
-    <g>
-      <rect x="315" y="95" width="180" height="130" rx="16" fill="#1E293B" stroke="#334155"/>
-      <circle cx="405" cy="130" r="24" fill="#7C3AED"/>
-      <text x="405" y="138" fill="#FFFFFF" font-size="20" font-weight="700">2</text>
-      <text x="405" y="180" fill="#FFFFFF" font-size="18" font-weight="700">Solve</text>
-      <text x="405" y="205" fill="#94A3B8" font-size="14">Design independently</text>
-    </g>
-    <path d="M495 160h80" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
-    <g>
-      <rect x="575" y="95" width="180" height="130" rx="16" fill="#1E293B" stroke="#334155"/>
-      <circle cx="665" cy="130" r="24" fill="#0891B2"/>
-      <text x="665" y="138" fill="#FFFFFF" font-size="20" font-weight="700">3</text>
-      <text x="665" y="180" fill="#FFFFFF" font-size="18" font-weight="700">Analyze</text>
-      <text x="665" y="205" fill="#94A3B8" font-size="14">Time and space</text>
-    </g>
-    <path d="M755 160h80" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
-    <g>
-      <rect x="835" y="95" width="110" height="130" rx="16" fill="#1E293B" stroke="#334155"/>
-      <circle cx="890" cy="130" r="24" fill="#059669"/>
-      <text x="890" y="138" fill="#FFFFFF" font-size="20" font-weight="700">4</text>
-      <text x="890" y="180" fill="#FFFFFF" font-size="18" font-weight="700">Review</text>
-      <text x="890" y="205" fill="#94A3B8" font-size="12">Revise later</text>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="wf-t wf-d">
+  <title id="wf-t">3D Practice Workflow Loop</title>
+  <desc id="wf-d">Four floating 3D cards showing Understand, Solve, Analyze, Review with an animated feedback loop</desc>
+  <defs>
+    <clipPath id="wfClip"><rect x="2" y="2" width="1196" height="356" rx="24"/></clipPath>
+    <linearGradient id="wfBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0E1730"/>
+    </linearGradient>
+    <radialGradient id="orb_0" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#A5F3FC"/><stop offset="100%" stop-color="#06B6D4"/></radialGradient>
+    <radialGradient id="orb_1" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#DDD6FE"/><stop offset="100%" stop-color="#7C3AED"/></radialGradient>
+    <radialGradient id="orb_2" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#D97706"/></radialGradient>
+    <radialGradient id="orb_3" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#A7F3D0"/><stop offset="100%" stop-color="#059669"/></radialGradient>
+    <linearGradient id="loopGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <filter id="wfBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="wfSmallGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g clip-path="url(#wfClip)">
+    <rect width="1200" height="360" fill="url(#wfBg)"/>
+    <text x="54" y="46" fill="#F8FAFC" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="900" letter-spacing="0.8px">3D ENGINEERING PRACTICE LOOP</text>
+    <text x="54" y="66" fill="#94A3B8" font-family="Consolas, monospace" font-size="11.5">Repeatable problem-solving discipline applied to every exercise in this repository</text>
+
+    <!-- Retention Loop Arc Under Cards -->
+    <path id="wfLoopPath" d="M 1032.0 280 C 1032.0 336, 162.0 336, 162.0 280" fill="none" stroke="url(#loopGrad)" stroke-width="2.6" stroke-dasharray="9 8" opacity="0.72">
+      <animate attributeName="stroke-dashoffset" values="0;68" dur="3.4s" repeatCount="indefinite"/>
+    </path>
+    <circle r="5.5" fill="#FFFFFF" filter="url(#wfSmallGlow)">
+      <animateMotion dur="4.6s" repeatCount="indefinite"><mpath href="#wfLoopPath"/></animateMotion>
+    </circle>
+    <rect x="498" y="309" width="204" height="24" rx="12" fill="#0B132B" stroke="#38BDF8" stroke-width="1"/>
+    <text x="600" y="325" fill="#BAE6FD" font-family="Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle" letter-spacing="1px">↻ SPACED RETENTION LOOP</text>
+
+    <line x1="282" y1="175.0" x2="340" y2="175.0" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="282" y1="175.0" x2="340" y2="175.0" stroke="#22D3EE" stroke-width="3" stroke-dasharray="10 12"><animate attributeName="stroke-dashoffset" values="0;-44" dur="1.8s" repeatCount="indefinite"/></line><polygon points="338,169.0 346,175.0 338,181.0" fill="#22D3EE"/><line x1="572" y1="175.0" x2="630" y2="175.0" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="572" y1="175.0" x2="630" y2="175.0" stroke="#22D3EE" stroke-width="3" stroke-dasharray="10 12"><animate attributeName="stroke-dashoffset" values="0;-44" dur="1.8s" repeatCount="indefinite"/></line><polygon points="628,169.0 636,175.0 628,181.0" fill="#22D3EE"/><line x1="862" y1="175.0" x2="920" y2="175.0" stroke="#475569" stroke-width="3" stroke-linecap="round"/><line x1="862" y1="175.0" x2="920" y2="175.0" stroke="#22D3EE" stroke-width="3" stroke-dasharray="10 12"><animate attributeName="stroke-dashoffset" values="0;-44" dur="1.8s" repeatCount="indefinite"/></line><polygon points="918,169.0 926,175.0 918,181.0" fill="#22D3EE"/>
+    <g><animateTransform attributeName="transform" type="translate" values="0,0;0,-7;0,0" dur="3.60s" begin="0.00s" repeatCount="indefinite"/><ellipse cx="167.0" cy="290" rx="86" ry="11" fill="#22D3EE" opacity="0.22" filter="url(#wfBlur)"/><path d="M 72.0,262.0 L 84.0,274.0 L 264.0,274.0 L 252.0,262.0 Z" fill="#061D33"/><path d="M 252.0,88.0 L 264.0,100.0 Q 282.0,100.0 282.0,118.0 L 282.0,256.0 Q 282.0,274.0 264.0,274.0 L 252.0,262.0 Z" fill="#0B3252"/><rect x="54.0" y="88.0" width="216.0" height="174.0" rx="18.0" fill="rgba(15,23,42,0.92)" stroke="rgba(148,163,184,0.3)" stroke-width="1.3"/><line x1="72.0" y1="89.5" x2="252.0" y2="89.5" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/><circle cx="162.0" cy="136" r="26" fill="url(#orb_0)" filter="url(#wfSmallGlow)"/><ellipse cx="155.0" cy="127" rx="9" ry="5" fill="#FFFFFF" opacity="0.45" transform="rotate(-24 155.0 127)"/><text x="162.0" y="142" fill="#0B1120" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="900" text-anchor="middle">01</text><text x="162.0" y="192" fill="#F8FAFC" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="900" letter-spacing="0.8px" text-anchor="middle">UNDERSTAND</text><text x="162.0" y="216" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11.5" text-anchor="middle">Read constraints &amp; I/O</text><text x="162.0" y="236" fill="#22D3EE" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">Map edge cases first</text></g><g><animateTransform attributeName="transform" type="translate" values="0,0;0,-7;0,0" dur="3.95s" begin="0.30s" repeatCount="indefinite"/><ellipse cx="457.0" cy="290" rx="86" ry="11" fill="#8B5CF6" opacity="0.22" filter="url(#wfBlur)"/><path d="M 362.0,262.0 L 374.0,274.0 L 554.0,274.0 L 542.0,262.0 Z" fill="#160C36"/><path d="M 542.0,88.0 L 554.0,100.0 Q 572.0,100.0 572.0,118.0 L 572.0,256.0 Q 572.0,274.0 554.0,274.0 L 542.0,262.0 Z" fill="#271758"/><rect x="344.0" y="88.0" width="216.0" height="174.0" rx="18.0" fill="rgba(15,23,42,0.92)" stroke="rgba(148,163,184,0.3)" stroke-width="1.3"/><line x1="362.0" y1="89.5" x2="542.0" y2="89.5" stroke="#8B5CF6" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/><circle cx="452.0" cy="136" r="26" fill="url(#orb_1)" filter="url(#wfSmallGlow)"/><ellipse cx="445.0" cy="127" rx="9" ry="5" fill="#FFFFFF" opacity="0.45" transform="rotate(-24 445.0 127)"/><text x="452.0" y="142" fill="#0B1120" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="900" text-anchor="middle">02</text><text x="452.0" y="192" fill="#F8FAFC" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="900" letter-spacing="0.8px" text-anchor="middle">SOLVE</text><text x="452.0" y="216" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11.5" text-anchor="middle">Build independently</text><text x="452.0" y="236" fill="#8B5CF6" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">Brute force → clean</text></g><g><animateTransform attributeName="transform" type="translate" values="0,0;0,-7;0,0" dur="4.30s" begin="0.60s" repeatCount="indefinite"/><ellipse cx="747.0" cy="290" rx="86" ry="11" fill="#F59E0B" opacity="0.22" filter="url(#wfBlur)"/><path d="M 652.0,262.0 L 664.0,274.0 L 844.0,274.0 L 832.0,262.0 Z" fill="#2B1804"/><path d="M 832.0,88.0 L 844.0,100.0 Q 862.0,100.0 862.0,118.0 L 862.0,256.0 Q 862.0,274.0 844.0,274.0 L 832.0,262.0 Z" fill="#472B08"/><rect x="634.0" y="88.0" width="216.0" height="174.0" rx="18.0" fill="rgba(15,23,42,0.92)" stroke="rgba(148,163,184,0.3)" stroke-width="1.3"/><line x1="652.0" y1="89.5" x2="832.0" y2="89.5" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/><circle cx="742.0" cy="136" r="26" fill="url(#orb_2)" filter="url(#wfSmallGlow)"/><ellipse cx="735.0" cy="127" rx="9" ry="5" fill="#FFFFFF" opacity="0.45" transform="rotate(-24 735.0 127)"/><text x="742.0" y="142" fill="#0B1120" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="900" text-anchor="middle">03</text><text x="742.0" y="192" fill="#F8FAFC" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="900" letter-spacing="0.8px" text-anchor="middle">ANALYZE</text><text x="742.0" y="216" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11.5" text-anchor="middle">Big-O time &amp; space</text><text x="742.0" y="236" fill="#F59E0B" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">Spot bottlenecks</text></g><g><animateTransform attributeName="transform" type="translate" values="0,0;0,-7;0,0" dur="4.65s" begin="0.90s" repeatCount="indefinite"/><ellipse cx="1037.0" cy="290" rx="86" ry="11" fill="#10B981" opacity="0.22" filter="url(#wfBlur)"/><path d="M 942.0,262.0 L 954.0,274.0 L 1134.0,274.0 L 1122.0,262.0 Z" fill="#052119"/><path d="M 1122.0,88.0 L 1134.0,100.0 Q 1152.0,100.0 1152.0,118.0 L 1152.0,256.0 Q 1152.0,274.0 1134.0,274.0 L 1122.0,262.0 Z" fill="#093B2C"/><rect x="924.0" y="88.0" width="216.0" height="174.0" rx="18.0" fill="rgba(15,23,42,0.92)" stroke="rgba(148,163,184,0.3)" stroke-width="1.3"/><line x1="942.0" y1="89.5" x2="1122.0" y2="89.5" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/><circle cx="1032.0" cy="136" r="26" fill="url(#orb_3)" filter="url(#wfSmallGlow)"/><ellipse cx="1025.0" cy="127" rx="9" ry="5" fill="#FFFFFF" opacity="0.45" transform="rotate(-24 1025.0 127)"/><text x="1032.0" y="142" fill="#0B1120" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="900" text-anchor="middle">04</text><text x="1032.0" y="192" fill="#F8FAFC" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="900" letter-spacing="0.8px" text-anchor="middle">REVIEW</text><text x="1032.0" y="216" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11.5" text-anchor="middle">Refactor &amp; revisit</text><text x="1032.0" y="236" fill="#10B981" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">Cement muscle memory</text></g>
   </g>
+  <rect x="2" y="2" width="1196" height="356" rx="24" fill="none" stroke="rgba(34,211,238,0.34)" stroke-width="1.8"/>
 </svg>
