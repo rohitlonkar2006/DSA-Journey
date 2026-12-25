@@ -6,11 +6,11 @@ class Node():
 
 a = Node(10)
 b = Node(20)
-c = Node(30)
+d = Node(40)
 
 a.next = b
-b.next = c
-c.next = None
+b.next = d
+d.next = None
 head = a
 
 def add_at_head(head,value):
@@ -54,5 +54,24 @@ def insert_at_end(head,value):
     current.next = new_node
     return head
 
-insert_at_end(head,50)
+# insert_at_end(head,50)
+# print(Linked_list(head))
+
+def insert_at_index(head,index,value):
+    if index == 0:
+        return add_at_head(head,value)
+    current = head
+    for steps in range(index-1):
+        if current is None:
+            raise IndexError("The Index Is Out Of Bound!")
+        current = current.next
+
+    if current is None:
+        raise IndexError("The Index Is Out Of Bound!")
+
+    insert_between(current,value)
+    return head
+
+print(Linked_list(head))
+head = insert_at_index(head,5,30)
 print(Linked_list(head))
