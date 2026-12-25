@@ -72,6 +72,30 @@ def insert_at_index(head,index,value):
     insert_between(current,value)
     return head
 
+# print(Linked_list(head))
+# head = insert_at_index(head,5,30)
+# print(Linked_list(head))
+
+def remove_at(head,index):
+    if head is None:
+        raise IndexError("Index Out Of Bound!")
+    
+    if index == 0:
+        return head.next
+
+    current = head
+    for steps in range(index-1):
+        if current is None:
+            raise IndexError("Index Out Of Range!")
+        current = current.next
+
+    if current.next is None:
+        raise IndexError("Index Out Of Range!")
+
+    current.next = current.next.next
+    return head
+
 print(Linked_list(head))
-head = insert_at_index(head,5,30)
+head = remove_at(head,2)
+head = insert_at_index(head,2,30)
 print(Linked_list(head))
