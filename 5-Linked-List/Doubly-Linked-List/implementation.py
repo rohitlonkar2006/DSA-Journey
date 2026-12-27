@@ -30,7 +30,7 @@ def print_forward(dll):
     parts.append("None")
     return "--->".join(parts) if parts else "empty"
 
-print(print_forward(dll))
+# print(print_forward(dll))
 
 def print_backward(dll):
     parts = []
@@ -41,4 +41,44 @@ def print_backward(dll):
     parts.append("None")
     return "<---".join(parts) if parts else "Empty"
 
-print(print_backward(dll))
+# print(print_backward(dll))
+
+
+def add_at_end(dll, value):
+    node = DNode(value)
+
+    if dll.tail is None:
+        dll.head = node
+        dll.tail = node
+        return
+
+    node.prev = dll.tail
+    dll.tail.next = node
+    dll.tail = node
+    
+# add_at_end(dll,40)
+# print(print_forward(dll))
+# print(print_backward(dll))
+
+def add_at_head(dll, value):
+    node = DNode(value)
+    if dll.head is None:
+        dll.head = node
+        dll.tail = node
+        return
+
+    node.next = dll.head
+    dll.head.prev = node
+    dll.head = node
+
+# add_at_head(dll,5)
+# print(print_forward(dll))
+# print(print_backward(dll))
+
+def insert_at(dll,index, value):
+    new_node = DNode(value)
+    if index == 0:
+        return add_at_head(dll,value)
+    for steps in range(index-1):
+        dll.next = new_node
+        new_node.prev = 
