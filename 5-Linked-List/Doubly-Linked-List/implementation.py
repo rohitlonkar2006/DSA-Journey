@@ -9,7 +9,7 @@ class DoublyLinkedList():
         self.head = None
         self.tail = None
 
-a, b, c = DNode(10), DNode(20), DNode(30)
+a, b, c = DNode(10), DNode(20), DNode(40)
 
 a.next = b
 b.prev = a
@@ -75,10 +75,56 @@ def add_at_head(dll, value):
 # print(print_forward(dll))
 # print(print_backward(dll))
 
-def insert_at(dll,index, value):
+def insert_at(dll,node, value):
     new_node = DNode(value)
-    if index == 0:
-        return add_at_head(dll,value)
-    for steps in range(index-1):
-        dll.next = new_node
-        new_node.prev = 
+
+    new_node.prev = node
+    new_node.next = node.next
+    new_node.next.prev = new_node
+    node.next = new_node
+
+# print(print_forward(dll))
+# insert_at(dll,b,30)
+# print(print_forward(dll))
+
+
+def remove_end(dll):
+    if dll.head is None:
+        return dll.head
+    
+    if dll.head is dll.tail:
+        dll.head = None
+        dll.tail = None
+        return 
+
+    dll.tail = dll.tail.prev
+    dll.tail.next = None
+
+# print(print_forward(dll))
+# remove_end(dll)
+# print(print_forward(dll)) 
+
+def remove_head(dll):
+    if dll.head is None:
+        return None
+
+    dll.head = dll.head.next
+    dll.head.prev = None
+
+# print(print_forward(dll))
+# remove_head(dll)
+# print(print_forward(dll)) 
+
+def remove_at(dll,node):
+    if node is dll.head:
+        return remove_head(dll)
+
+    if node is dll.tail:
+        return remove_end(dll)
+
+    node.prev.next = node.next
+    node.next.prev = node.prev 
+    
+print(print_forward(dll))
+remove_at(dll,b)
+print(print_forward(dll)) 
