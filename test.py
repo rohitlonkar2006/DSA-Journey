@@ -18,3 +18,10 @@
 # words = ['is1','a2']
 # for i in words[0]:
 #     print(i)
+
+
+import math
+def mySqrt(x: int) -> int:
+    return int(abs(x/(x/2)))
+
+print(mySqrt(1))

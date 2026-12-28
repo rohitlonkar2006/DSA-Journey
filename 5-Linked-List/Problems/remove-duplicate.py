@@ -1,0 +1,64 @@
+class Node():
+    def __init__(self,value):
+        self.value = value
+        self.next = None
+
+a = Node(1)
+b = Node(1)
+c = Node(1)
+d = Node(2)
+
+a.next = b
+b.next = c
+c.next = d
+d.next = None
+head = a
+
+# Tc= O(n), SC = O(n)
+def delete_duplicates(head):
+    new_head = None
+    new_tail = None
+    current = head
+
+    while current is not None:
+        if new_tail is None or new_tail.value != current.value :
+            node = Node(current.value)
+
+            if new_head is None:
+                new_head = node
+
+            else:
+                new_tail.next = node
+                
+            new_tail = node
+        current = current.next
+    return new_head
+
+
+def print_list(head):
+    current = head
+    parts = []
+    while current is not None:
+        parts.append(str(current.value))
+        current = current.next
+    parts.append("None")
+    return "--->".join(parts)
+
+
+# head = delete_duplicates(head)
+# print(print_list(head))
+
+# Tc= O(n), SC = O(1)
+def remove_duplicate(head):
+    current = head
+
+    while current is not None and current.next is not None:
+        if current.value == current.next.value:
+            current.next = current.next.next
+
+        else:
+            current = current.next
+    return head
+
+remove_duplicate(head)
+print(print_list(head))
