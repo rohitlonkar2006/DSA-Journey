@@ -4,8 +4,8 @@ class Node():
         self.next = None
 
 a = Node(1)
-b = Node(1)
-c = Node(1)
+b = Node(3)
+c = Node(6)
 d = Node(2)
 
 a.next = b
@@ -60,5 +60,20 @@ def remove_duplicate(head):
             current = current.next
     return head
 
-remove_duplicate(head)
-print(print_list(head))
+# remove_duplicate(head)
+# print(print_list(head))
+
+def remove_target(head,target):
+    dummy = Node(0)
+    dummy.next = head
+    current = dummy
+
+    while current is not None and current.next is not None:
+        if current.next.value == target:
+            current.next = current.next.next
+        else:
+            current = current.next
+
+    return dummy.next
+
+print(print_list(remove_target(head,1)))
