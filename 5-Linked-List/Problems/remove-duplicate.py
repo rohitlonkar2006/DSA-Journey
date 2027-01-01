@@ -5,15 +5,10 @@ class Node():
 
 a = Node(1)
 b = Node(1)
-c = Node(1)
-d = Node(2)
-e = Node(3)
+
 
 a.next = b
-b.next = c
-c.next = d
-d.next = e
-e.next = None
+b.next = None
 head = a
 
 # Tc= O(n), SC = O(n)
@@ -87,13 +82,16 @@ def deleteDuplicates(head):
     current = dummy.next
     prev = dummy
     while current is not None and current.next is not None:
-        if current.value == current.next.value:
-            while current.value == current.next.value and current.next is not None:
+        if current.value == current.next.value and current.next is not None:
+            duplicate_value = current.value
+            while current is not None and current.value == duplicate_value:
                 current = current.next
+            prev.next = current
         else:
             prev = current
-        current = current.next
+            current = current.next
     return dummy.next
 
 # print(print_list(deleteDuplicates(head)))
+print(print_list(head))
 print(print_list(deleteDuplicates(head)))
