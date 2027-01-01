@@ -82,16 +82,18 @@ def remove_target(head,target):
 
 
 def deleteDuplicates(head):
-    current = head
-    new_current = None
+    dummy = Node(0)
+    dummy.next = head
+    current = dummy.next
+    prev = dummy
     while current is not None and current.next is not None:
-        if current.value != current.next.value:
-            node = Node(0)
-            node.next = current.next
-            new_current = node.next
-
+        if current.value == current.next.value:
+            while current.value == current.next.value and current.next is not None:
+                current = current.next
         else:
-            current = current.next
-    return new_current
+            prev = current
+        current = current.next
+    return dummy.next
 
+# print(print_list(deleteDuplicates(head)))
 print(print_list(deleteDuplicates(head)))
